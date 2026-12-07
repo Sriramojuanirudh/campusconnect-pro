@@ -2,68 +2,44 @@
 
 Smart Lost and Found System with Supabase and intelligent item matching.
 
-## What changed in this upgrade
+## Current features
 
-This version moves the app from a single-file prototype into a cleaner, more maintainable foundation that is easier to extend with real authentication, stronger moderation, and better match analysis.
+- Vite-powered single-page campus dashboard
+- Lost and found report creation
+- Text search and lost/found filtering
+- Token-based intelligent match suggestions
+- Student and admin interface foundations
+- Responsive design
+- Starter Supabase authentication and row-level security schema
 
-### Included improvements
+## Advanced upgrade included
 
-- Modern Vite-based frontend structure
-- Dedicated modules for mock data and matching logic
-- Better dashboard and layout for reports, matches, and admin review
-- More advanced styling and mobile-friendly UX
-- Database schema starter for Supabase with security-focused design
-- Stronger project documentation and run instructions
+- A more complete architecture for Supabase-backed operations
+- Improved matching with item, description, location, and distinguishing-detail signals
+- Secure claim and moderation workflows in the schema
+- Image storage references
+- Production configuration documentation
 
-## Tech stack
-
-- HTML / CSS / JavaScript
-- Vite
-- Supabase JS client
-- Advanced matching logic using token similarity
-
-## Run locally
+## Local setup
 
 ```bash
 npm install
 npm run dev
 ```
 
-Then open the local URL shown in the terminal, typically:
+Open `http://localhost:3000`.
 
-```text
-http://localhost:3000
-```
+## Supabase setup
 
-## Production-ready roadmap
+1. Create a Supabase project.
+2. Run `supabase/schema.sql` in the Supabase SQL editor.
+3. Create a public Storage bucket named `item-images`.
+4. Copy `.env.example` to `.env`.
+5. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+6. Restart the development server.
 
-This repo is now structured for the next stage of development, which includes:
+## Scripts
 
-- Supabase auth and RLS policies
-- real item claims and admin approval flows
-- match confidence scoring
-- analytics dashboard
-- moderation and reporting tools
-- deployment through CI/CD
-
-## Supabase starter schema
-
-The `supabase/schema.sql` file includes a foundation for:
-
-- users and roles
-- item reports
-- claim verification
-- admin moderation
-- image storage references
-
-## Advanced notes
-
-The current match system is a meaningful upgrade over a naive prototype because it compares item names, descriptions, and locations using normalized token overlap and confidence weighting.
-
-This provides a better base for future enhancements such as:
-
-- category-based matching
-- color and brand analysis
-- semantic embeddings
-- confidence thresholds
-- AI-assisted recommendations
+- `npm run dev` - start the local development server
+- `npm run build` - create a production build
+- `npm run preview` - preview the production build
